@@ -240,7 +240,7 @@ class BraviaClient:
         # The endpoint of some TVs is case sensitive, this also detects this.
         # https://github.com/home-assistant/core/issues/86132
         if code != "":
-            time = datetime.now()
+            time = datetime.now()  # noqa: DTZ005
             if not self._ircc_time or (time - self._ircc_time) > timedelta(minutes=10):
                 try:
                     await self.send_ircc_req("")
@@ -677,9 +677,9 @@ class BraviaClient:
 
     async def __aexit__(
         self,
-        exc_type: Exception,
-        exc_value: str,
-        traceback: TracebackType,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        traceback: TracebackType | None,
     ) -> None:
         """Disconnect from context manager."""
         await self.disconnect()
