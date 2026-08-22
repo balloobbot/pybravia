@@ -12,6 +12,7 @@ from types import TracebackType
 from typing import TYPE_CHECKING, Any
 
 from aiohttp import BasicAuth, ClientError, ClientSession, ClientTimeout, CookieJar
+from typing_extensions import Self
 from yarl import URL
 
 from .const import (
@@ -180,13 +181,13 @@ class BraviaClient:
         )
 
         try:
-            post_kwargs: dict[str, Any] = dict(
-                url=url,
-                headers=headers,
-                timeout=ClientTimeout(total=timeout),
-                auth=self._auth,
-                ssl=self._ssl_verify,
-            )
+            post_kwargs: dict[str, Any] = {
+                "url": url,
+                "headers": headers,
+                "timeout": ClientTimeout(total=timeout),
+                "auth": self._auth,
+                "ssl": self._ssl_verify,
+            }
 
             if json:
                 post_kwargs["json"] = data
@@ -301,9 +302,8 @@ class BraviaClient:
             timeout=timeout,
         )
 
-        if error := resp.get("error"):
-            if "not power-on" in error:
-                raise BraviaTurnedOff
+        if (error := resp.get("error")) and "not power-on" in error:
+            raise BraviaTurnedOff
 
         return resp
 
@@ -671,7 +671,7 @@ class BraviaClient:
         """Send command to reboot the device."""
         return await self.send_rest_quick(SERVICE_SYSTEM, "requestReboot")
 
-    async def __aenter__(self) -> BraviaClient:
+    async def __aenter__(self) -> Self:
         """Connect the client with context manager."""
         return self
 
