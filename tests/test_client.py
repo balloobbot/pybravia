@@ -164,7 +164,7 @@ async def test_pair(client: BraviaClient, mock_aioresponse: aioresponses) -> Non
 
     await client.pair(TEST_CLIENTID, TEST_NICKNAME)
 
-    kwargs = list(mock_aioresponse.requests.values())[0][0].kwargs
+    kwargs = next(iter(mock_aioresponse.requests.values()))[0].kwargs
     assert kwargs["json"]["method"] == "actRegister"
     assert kwargs["json"]["params"] == [
         {"clientid": TEST_CLIENTID, "nickname": TEST_NICKNAME, "level": "private"},
@@ -294,7 +294,7 @@ async def test_stop(client: BraviaClient, mock_aioresponse: aioresponses) -> Non
 
     assert result is True
 
-    kwargs0 = list(mock_aioresponse.requests.values())[0][0].kwargs
+    kwargs0 = next(iter(mock_aioresponse.requests.values()))[0].kwargs
     assert kwargs0["json"]["method"] == "getRemoteControllerInfo"
     assert kwargs0["json"]["params"] == []
 
@@ -312,7 +312,7 @@ async def test_reboot(client: BraviaClient, mock_aioresponse: aioresponses) -> N
 
     assert result is True
 
-    kwargs = list(mock_aioresponse.requests.values())[0][0].kwargs
+    kwargs = next(iter(mock_aioresponse.requests.values()))[0].kwargs
     assert kwargs["json"]["method"] == "requestReboot"
     assert kwargs["json"]["params"] == []
 
@@ -330,7 +330,7 @@ async def test_terminate_apps(
 
     assert result is True
 
-    kwargs = list(mock_aioresponse.requests.values())[0][0].kwargs
+    kwargs = next(iter(mock_aioresponse.requests.values()))[0].kwargs
     assert kwargs["json"]["method"] == "terminateApps"
     assert kwargs["json"]["params"] == []
 
@@ -348,7 +348,7 @@ async def test_set_text_form(
 
     assert result is True
 
-    kwargs = list(mock_aioresponse.requests.values())[0][0].kwargs
+    kwargs = next(iter(mock_aioresponse.requests.values()))[0].kwargs
     assert kwargs["json"]["method"] == "setTextForm"
     assert kwargs["json"]["params"] == ["test text"]
 
@@ -378,7 +378,7 @@ async def test_volume_up_down(
 
     assert result is True
 
-    kwargs = list(mock_aioresponse.requests.values())[0][0].kwargs
+    kwargs = next(iter(mock_aioresponse.requests.values()))[0].kwargs
     assert kwargs["json"]["method"] == "setAudioVolume"
     assert kwargs["json"]["params"] == [{"target": "speaker", "volume": expected_param}]
 
@@ -396,7 +396,7 @@ async def test_volume_level(
 
     assert result is True
 
-    kwargs = list(mock_aioresponse.requests.values())[0][0].kwargs
+    kwargs = next(iter(mock_aioresponse.requests.values()))[0].kwargs
     assert kwargs["json"]["method"] == "setAudioVolume"
     assert kwargs["json"]["params"] == [{"target": "speaker", "volume": "25"}]
 
@@ -414,7 +414,7 @@ async def test_volume_level_with_ui_mode(
 
     assert result is True
 
-    kwargs = list(mock_aioresponse.requests.values())[0][0].kwargs
+    kwargs = next(iter(mock_aioresponse.requests.values()))[0].kwargs
     assert kwargs["json"]["method"] == "setAudioVolume"
     assert kwargs["json"]["params"] == [
         {"target": "speaker", "volume": "30", "ui": "on"}
@@ -434,7 +434,7 @@ async def test_volume_mute_explicit(
 
     assert result is True
 
-    kwargs = list(mock_aioresponse.requests.values())[0][0].kwargs
+    kwargs = next(iter(mock_aioresponse.requests.values()))[0].kwargs
     assert kwargs["json"]["method"] == "setAudioMute"
     assert kwargs["json"]["params"] == [{"status": True}]
 
